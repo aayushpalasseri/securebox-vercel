@@ -3,6 +3,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const AUTH = process.env.SVC_SECRET || 'DEV_SECRET';
+  console.log("SVC_SECRET from Vercel:", process.env.SVC_SECRET);
   const authHeader = req.headers.authorization || '';
   if (authHeader !== `Bearer ${AUTH}`) return res.status(403).json({ error: 'forbidden' });
 
